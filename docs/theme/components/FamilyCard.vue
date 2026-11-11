@@ -1,0 +1,24 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { withBase } from 'vitepress'
+import { useLang, pick, ui } from '../i18n'
+
+const props = defineProps<{ family: any }>()
+const { L, prefix } = useLang()
+const t = computed(() => ui[L.value])
+const name = computed(() => pick(props.family.name, L.value)?.text ?? props.family.id)
+const area = computed(() => props.family.area[L.value] || props.family.area.en)
+const intro = computed(() => pick(props.family.intro, L.value)?.text)
+const alt = computed(() => pick(props.family.photo?.alt, L.value)?.text ?? name.value)
+</script>
+
+<template>
+  <article class="card">
+    <img v-if="family.photo" :src="withBase(family.photo.src)" :alt="alt" loading="lazy" />
+    <div class="card-body">
+      <h3><a :href="withBase(`${prefix}/families/${family.id}`)">{{ name }}</a></h3>
+      <p class="meta">{{ area }}<template v-if="family.size"> · {{ t.people(family.size) }}</template></p>
+      <p v-if="intro">{{ intro }}</p>
+    </div>
+  </article>
+</template>
