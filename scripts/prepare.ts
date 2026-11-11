@@ -1,0 +1,131 @@
+// Reads the Google Sheet (published as CSV), checks it, and saves data/site.json.
+// Run automatically before "npm run dev" and "npm run build".
+import fs from 'node:fs'
+import path from 'node:path'
+import { parseCsv } from './csv.ts'
+import { cleanNumber } from './contact.ts'
+import { downloadPhoto } from './images.ts'
+
+const root = process.cwd()
+const OUT = path.join(root, 'data/site.json')
+
+function loadDotEnv() {
+  const f = path.join(root, '.env')
+  if (!fs.existsSync(f)) return
+  for (const line of fs.readFileSync(f, 'utf8').split(/\r?\n/)) {
+    const m = line.match(/^\s*([A-Z_]+)\s*=\s*(.*?)\s*$/)
+    if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^["']|["']$/g, '')
+  }
+}
+loadDotEnv()
+
+const SOURCES = {
+  families: process.env.SHEET_FAMILIES_CSV,
+  members: process.env.SHEET_MEMBERS_CSV,
+  lists: process.env.SHEET_LISTS_CSV,
+  settings: process.env.SHEET_SETTINGS_CSV,
+}
+const useSample = Object.values(SOURCES).every((v) => !v)
+
+async function getCsv(name: keyof typeof SOURCES) {
+  if (useSample) return fs.readFileSync(path.join(root, 'data/sample', name + '.csv'), 'utf8')
+  const url = SOURCES[name]
+  if (!url) throw new Error(`SHEET_${name.toUpperCase()}_CSV is missing in .env`)
+  const res = await fetch(url)
+  if (!res.ok) throw new Error(`Could not download the "${name}" tab (HTTP ${res.status})`)
+  return res.text()
+}
+
+const yes = (v?: string) => (v || '').trim().toLowerCase() === 'yes'
+const slug = (v: string) => v.toLowerCase().trim().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '')
+const bi = (r: Record<string, string>, k: string) => ({ en: r[k + '_en'] || '', ar: r[k + '_ar'] || '' })
+
+// Accepts youtu.be, youtube.com/watch?v=, /shorts/, /embed/ and /live/ links.
+function youtubeId(url?: string): string | null {
+  const m = (url || '').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/)
+  return m ? m[1] : null
+}
+
+async function build() {
+  if (useSample) console.log('No sheet links in .env, so the SAMPLE data is being used.')
+  const [fam, mem, lists, sets] = await Promise.all((['families', 'members', 'lists', 'settings'] as const).map((n) => getCsv(n).then(parseCsv)))
+
+  const settingMap = Object.fromEntries(sets.map((r) => [r.setting, r.value]))
+  const settings = {
+    showContact: yes(settingMap.show_contact_buttons),
+    showPhotos: settingMap.show_photos === undefined ? true : yes(settingMap.show_photos),
+  }
+
+  const areas = lists.filter((r) => r.area_code).map((r) => ({ code: r.area_code, en: r.area_en, ar: r.area_ar }))
+  const rels = lists.filter((r) => r.relation_code).map((r) => ({ code: r.relation_code, en: r.relation_en, ar: r.relation_ar }))
+  const areaOf = (c: string) => areas.find((a) => a.code === c) || { code: c, en: c, ar: c }
+  const relOf = (c: string) => rels.find((a) => a.code === c) || { code: c, en: c, ar: c }
+
+  const families: any[] = []
+  const seen = new Set<string>()
+  const skipped: string[] = []
+
+  for (const r of fam) {
+    const id = slug(r.id || '')
+    if (!id) continue
+    if (r.status !== 'Published') continue // Draft / Hidden / empty: quietly left out
+    const why: string[] = []
+    if (!r.family_name_en && !r.family_name_ar) why.push('no family name')
+    if (!r.area) why.push('no area')
+    if (!r.story_en && !r.story_ar) why.push('no story')
+    if (seen.has(id)) why.push('duplicate id')
+    if (why.length) { skipped.push(`  - "${id}": ${why.join(', ')}`); continue }
+    seen.add(id)
+
+    let photo = null
+    if (r.photo_url && yes(r.photo_consent) && settings.showPhotos) {
+      const src = await downloadPhoto(id, r.photo_url)
+      if (src) photo = { src, alt: bi(r, 'photo_alt') }
+    }
+
+    if (r.video_url && !youtubeId(r.video_url)) console.warn(`  ! "${id}": video_url is not a YouTube link, so no video is shown.`)
+
+    const wa = cleanNumber(r.whatsapp_number)
+    const ph = cleanNumber(r.phone_number)
+    // When contact buttons are switched off, numbers are NOT copied into the website at all.
+    const contact = settings.showContact && r.contact_mode === 'Direct' && (wa || ph)
+      ? { whatsapp: wa ? '+' + wa : '', phone: ph ? '+' + ph : '' } : null
+
+    families.push({
+      id,
+      featured: yes(r.featured),
+      name: bi(r, 'family_name'),
+      area: areaOf(r.area),
+      size: Number(r.family_size) || null,
+      intro: bi(r, 'short_intro'),
+      story: bi(r, 'story'),
+      situation: bi(r, 'current_situation'),
+      photo,
+      video: youtubeId(r.video_url),
+      members: mem.filter((m) => slug(m.family_id || '') === id && (m.first_name_en || m.first_name_ar)).map((m) => ({
+        name: { en: m.first_name_en, ar: m.first_name_ar },
+        relation: m.relation ? relOf(m.relation) : null,
+        age: m.age ? Number(m.age) || null : null,
+        about: { en: m.about_en, ar: m.about_ar },
+      })),
+      contact,
+      support: /^https?:\/\//.test(r.support_link || '') ? { link: r.support_link, note: bi(r, 'support_note') } : null,
+      verifiedOn: r.verified_on || '',
+      updated: r.last_updated || '',
+    })
+  }
+
+  fs.mkdirSync(path.dirname(OUT), { recursive: true })
+  fs.writeFileSync(OUT, JSON.stringify({ generatedAt: new Date().toISOString(), settings, areas, families }, null, 1))
+  console.log(`Website data ready: ${families.length} families published.`)
+  if (skipped.length) console.warn(`Rows left out because something required is missing:\n${skipped.join('\n')}`)
+}
+
+build().catch((e) => {
+  if (fs.existsSync(OUT)) {
+    console.warn(`\n! Could not update from the spreadsheet: ${e.message}\n! Using the last saved copy of the data instead.\n`)
+  } else {
+    console.error(e)
+    process.exit(1)
+  }
+})

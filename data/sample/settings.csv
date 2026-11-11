@@ -1,0 +1,3 @@
+setting,value,notes
+show_contact_buttons,Yes,Yes = WhatsApp/Call buttons appear. No = they disappear from the whole site and numbers are not copied into the website.
+show_photos,Yes,No = hide every photo on the site.

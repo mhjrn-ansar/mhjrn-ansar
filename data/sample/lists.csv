@@ -1,0 +1,12 @@
+area_code,area_en,area_ar,_,relation_code,relation_en,relation_ar
+gaza-city,Gaza City,مدينة غزة,,mother,Mother,أم
+north-gaza,North Gaza,شمال غزة,,father,Father,أب
+jabalia,Jabalia,جباليا,,son,Son,ابن
+nuseirat,Nuseirat,النصيرات,,daughter,Daughter,ابنة
+deir-al-balah,Deir al-Balah,دير البلح,,grandmother,Grandmother,جدة
+khan-younis,Khan Younis,خان يونس,,grandfather,Grandfather,جد
+rafah,Rafah,رفح,,brother,Brother,أخ
+other,Other,أخرى,,sister,Sister,أخت
+,,,,uncle,Uncle,عم
+,,,,aunt,Aunt,عمة
+,,,,other,Other,آخر
