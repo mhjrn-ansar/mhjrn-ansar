@@ -8,7 +8,7 @@ const nav = (p: string, t: string[]) => [
 ]
 
 export default defineConfig({
-  title: 'Muhajirin and Ansar',
+  title: 'Muhajirin & Ansar',
   cleanUrls: true,
   appearance: false, // no dark-mode switch: simpler for everyone
   head: [['link', { rel: 'icon', href: '/logo.png' }]],
