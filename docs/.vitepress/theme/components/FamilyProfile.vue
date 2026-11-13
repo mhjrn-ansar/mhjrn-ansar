@@ -22,20 +22,6 @@ const members = computed(() => (f.value.members || []).map((m: any) => ({
   age: m.age, about: pick(m.about, L.value),
 })))
 
-// "At a glance": only facts that have data are shown.
-const facts = computed(() => {
-  const x = t.value
-  const list: { key: string; label: string; value: string; href?: string }[] = [
-    { key: 'area', label: x.factLocation, value: area.value },
-  ]
-  if (f.value.size) list.push({ key: 'size', label: x.factSize, value: x.people(f.value.size) })
-  if (videos.value.length) list.push({ key: 'videos', label: x.factVideos, value: x.videoCount(videos.value.length), href: '#videos' })
-  if (f.value.contact) list.push({ key: 'contact', label: x.factContact, value: x.available, href: '#help' })
-  if (f.value.support) list.push({ key: 'support', label: x.factSupport, value: x.supportYes, href: '#help' })
-  if (f.value.verifiedOn) list.push({ key: 'verified', label: x.factVerified, value: f.value.verifiedOn })
-  if (f.value.updated) list.push({ key: 'updated', label: x.factUpdated, value: f.value.updated })
-  return list
-})
 const hasHelp = computed(() => !!(f.value.contact || f.value.support))
 
 // Videos load only after a tap (keeps the page light and private).
@@ -44,12 +30,11 @@ const playing = ref<Record<string, boolean>>({})
 
 <template>
   <article class="profile">
-    <header class="p-head" :class="{ 'has-photo': f.photo }">
+    <header class="wrap p-head" :class="{ 'has-photo': f.photo }">
       <div class="p-head-text">
         <a class="back-link" :href="withBase(prefix + '/families/')">{{ t.back }}</a>
-        <p class="eyebrow">{{ t.profileLabel }}</p>
         <h1>{{ name }}</h1>
-        <ul class="chips">
+        <ul class="meta-row">
           <li>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
             <span>{{ area }}</span>
@@ -67,21 +52,42 @@ const playing = ref<Record<string, boolean>>({})
       <figure v-if="f.photo" class="p-photo"><img :src="withBase(f.photo.src)" :alt="alt" /></figure>
     </header>
 
-    <div class="p-body">
-      <div class="p-main">
-        <section v-if="situation" class="situation" aria-labelledby="situation-title">
-          <h2 id="situation-title">{{ t.now }}</h2>
+    <section v-if="situation" class="band band-situation" aria-labelledby="situation-title">
+      <div class="wrap section-row">
+        <h2 id="situation-title">{{ t.now }}</h2>
+        <div class="section-body situation-text">
           <p v-if="situation.fallback" class="tag">{{ tag(situation.from) }}</p>
           <p v-for="p in paragraphs(situation.text)" :key="p">{{ p }}</p>
-        </section>
+        </div>
+      </div>
+    </section>
 
-        <section v-if="story || videos.length" class="story" aria-labelledby="story-title">
-          <h2 id="story-title">{{ t.story }}</h2>
+    <section v-if="members.length" class="band band-members" aria-labelledby="members-title">
+      <div class="wrap section-row">
+        <h2 id="members-title">{{ t.meet }}</h2>
+        <ul class="section-body members">
+          <li v-for="(m, i) in members" :key="i">
+            <span class="avatar" :class="'c' + (i % 4)" aria-hidden="true">{{ m.name.charAt(0) }}</span>
+            <div class="m-info">
+              <strong>{{ m.name }}</strong>
+              <span v-if="m.relation" class="pill">{{ m.relation }}</span>
+              <span v-if="m.age" class="age">{{ t.years(m.age) }}</span>
+              <p v-if="m.about" class="m-about">{{ m.about.text }}</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section v-if="story || videos.length" class="band band-story" aria-labelledby="story-title">
+      <div class="wrap section-row">
+        <h2 id="story-title">{{ t.story }}</h2>
+        <div class="section-body">
           <template v-if="story">
             <p v-if="story.fallback" class="tag">{{ tag(story.from) }}</p>
             <p v-for="p in paragraphs(story.text)" :key="p" class="body-text">{{ p }}</p>
           </template>
-          <div v-if="videos.length" id="videos" class="videos">
+          <div v-if="videos.length" class="videos">
             <p v-if="!story" class="muted">{{ t.videosNote }}</p>
             <figure v-for="(v, i) in videos" :key="v" class="video">
               <div class="video-frame">
@@ -97,41 +103,18 @@ const playing = ref<Record<string, boolean>>({})
               </figcaption>
             </figure>
           </div>
-        </section>
+        </div>
       </div>
+    </section>
 
-      <div class="p-aside">
-        <section class="facts-sec" aria-labelledby="facts-title">
-          <h2 id="facts-title">{{ t.details }}</h2>
-          <dl class="facts">
-            <div v-for="x in facts" :key="x.key" class="fact">
-              <dt>{{ x.label }}</dt>
-              <dd><a v-if="x.href" :href="x.href">{{ x.value }}</a><template v-else>{{ x.value }}</template></dd>
-            </div>
-          </dl>
-        </section>
-
-        <section v-if="members.length" class="members-sec" aria-labelledby="members-title">
-          <h2 id="members-title">{{ t.meet }}</h2>
-          <ul class="members">
-            <li v-for="(m, i) in members" :key="i">
-              <span class="avatar" :class="'c' + (i % 4)" aria-hidden="true">{{ m.name.charAt(0) }}</span>
-              <div class="m-info">
-                <strong>{{ m.name }}</strong>
-                <span v-if="m.relation" class="pill">{{ m.relation }}</span>
-                <span v-if="m.age" class="age">{{ t.years(m.age) }}</span>
-                <p v-if="m.about" class="m-about">{{ m.about.text }}</p>
-              </div>
-            </li>
-          </ul>
-        </section>
-
-        <section v-if="hasHelp" id="help" class="help" aria-labelledby="help-title">
-          <h2 id="help-title">{{ t.help }}</h2>
+    <section v-if="hasHelp" id="help" class="band band-help" aria-labelledby="help-title">
+      <div class="wrap section-row">
+        <h2 id="help-title">{{ t.help }}</h2>
+        <div class="section-body">
           <SayHelloBox v-if="f.contact" :family="f" />
           <GentleSupportBox v-if="f.support" :support="f.support" :name="name" />
-        </section>
+        </div>
       </div>
-    </div>
+    </section>
   </article>
 </template>
