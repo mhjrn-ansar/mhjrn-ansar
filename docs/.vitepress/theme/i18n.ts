@@ -19,6 +19,13 @@ export function pick(f: Text, lang: Lang) {
   return f[other] ? { text: f[other] as string, fallback: true, from: other } : null
 }
 
+// badge icon and word for each help status
+export const STATUS: Record<string, { icon: string; key: string; legend: string }> = {
+  new: { icon: '✅', key: 'statusNew', legend: 'legendNew' },
+  helped: { icon: '🟢', key: 'statusHelped', legend: 'legendHelped' },
+  adopted: { icon: '❌', key: 'statusAdopted', legend: 'legendAdopted' },
+}
+
 export const paragraphs = (t: string) => t.split(/\n+/).map((s) => s.trim()).filter(Boolean)
 
 // All words used by the interface. Edit here to change any wording.
@@ -34,7 +41,10 @@ export const ui = {
     support: (n: string) => `If you would like to support the ${n} family`, openLink: 'Open the verified link',
     video: 'Watch', watchOn: 'Watch on YouTube',
     help: 'How to help', helloLead: 'A kind message can mean a lot to a family.',
-    videosNote: 'Videos shared with this profile.', playVideo: 'Play video', videoOf: (n: number, m: number) => `Video ${n} of ${m}`,
+    videosNote: 'Videos shared with this profile.',
+    statusNew: 'Not yet helped', statusHelped: 'Helped before', statusAdopted: 'Already adopted', statusFilter: 'Help status', anyStatus: 'Any status',
+    legendNew: 'Not yet helped, and not yet adopted as a sibling', legendHelped: 'Helped before', legendAdopted: 'Already adopted as a sibling',
+    legendNote: 'Families who have been helped can be helped again, or adopted as a sibling.', playVideo: 'Play video', videoOf: (n: number, m: number) => `Video ${n} of ${m}`,
     statFamilies: (n: number) => (n === 1 ? 'family introduced' : 'families introduced'), statPeople: 'people in total',
   },
   ar: {
@@ -48,7 +58,10 @@ export const ui = {
     support: (n: string) => `إذا أردت دعم عائلة ${n}`, openLink: 'افتح الرابط الموثّق',
     video: 'شاهد', watchOn: 'شاهد على يوتيوب',
     help: 'كيف تساعد', helloLead: 'رسالة لطيفة قد تعني الكثير لأي عائلة.',
-    videosNote: 'مقاطع فيديو مرفقة بهذا الملف.', playVideo: 'تشغيل الفيديو', videoOf: (n: number, m: number) => `الفيديو ${n} من ${m}`,
+    videosNote: 'مقاطع فيديو مرفقة بهذا الملف.',
+    statusNew: 'لم تتلقَّ مساعدة بعد', statusHelped: 'سبقت مساعدتها', statusAdopted: 'تم تبنّيها', statusFilter: 'حالة المساعدة', anyStatus: 'أي حالة',
+    legendNew: 'لم تتلقَّ مساعدة ولم تُتبنَّ بعد كأخٍ أو أخت', legendHelped: 'سبقت مساعدتها', legendAdopted: 'تم تبنّيها كأخٍ أو أخت',
+    legendNote: 'يمكن مساعدة الأسر التي سبقت مساعدتها مرة أخرى، أو تبنّيها كأخٍ أو أخت.', playVideo: 'تشغيل الفيديو', videoOf: (n: number, m: number) => `الفيديو ${n} من ${m}`,
     statFamilies: (_n: number) => 'عائلة معرَّفة', statPeople: 'فرداً في المجموع',
   },
 }
