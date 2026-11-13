@@ -42,9 +42,9 @@ export const ui = {
     video: 'Watch', watchOn: 'Watch on YouTube',
     help: 'How to help', helloLead: 'A kind message can mean a lot to a family.',
     videosNote: 'Videos shared with this profile.',
-    statusNew: 'Not yet helped', statusHelped: 'Helped before', statusAdopted: 'Already adopted', statusFilter: 'Help status', anyStatus: 'Any status',
-    legendNew: 'Not yet helped, and not yet adopted as a sibling', legendHelped: 'Helped before', legendAdopted: 'Already adopted as a sibling',
-    legendNote: 'Families who have been helped can be helped again, or adopted as a sibling.', playVideo: 'Play video', videoOf: (n: number, m: number) => `Video ${n} of ${m}`,
+    statusNew: 'Not yet assisted', statusHelped: 'Has been assisted before', statusAdopted: 'Already taken as a foster family', statusFilter: 'Help status', anyStatus: 'Any status',
+    legendNew: 'Not yet assisted', legendHelped: 'Has been assisted before', legendAdopted: 'Already taken as a foster family',
+    legendNote: '📝 Those who have been assisted can be helped again or taken as a foster family.', playVideo: 'Play video', videoOf: (n: number, m: number) => `Video ${n} of ${m}`,
     statFamilies: (n: number) => (n === 1 ? 'family introduced' : 'families introduced'), statPeople: 'people in total',
   },
   ar: {
