@@ -31,7 +31,7 @@ export const paragraphs = (t: string) => t.split(/\n+/).map((s) => s.trim()).fil
 // All words used by the interface. Edit here to change any wording.
 export const ui = {
   en: {
-    switchTo: 'العربية', search: 'Search by family name', allAreas: 'All areas', area: 'Area', members: 'Number of family members', anyMembers: 'Any number', showing: (n: number) => `Showing ${n} ${n === 1 ? 'family' : 'families'}`,
+    switchTo: 'العربية', search: 'Search by family name', allAreas: 'All areas', area: 'Area', members: 'Family members', anyMembers: 'Any number', showing: (n: number) => `Showing ${n} ${n === 1 ? 'family' : 'families'}`,
     none: 'No families match your search. Try a different name or area.', people: (n: number) => `${n} people`,
     readStory: 'Read their story', featured: 'Meet some of the families', allFamilies: 'See all families',
     meet: 'Meet the family', story: 'Their story', now: 'Current situation', years: (n: number) => `${n} years old`, back: 'Back to all families',
