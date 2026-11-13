@@ -40,10 +40,10 @@ const yes = (v?: string) => (v || '').trim().toLowerCase() === 'yes'
 const slug = (v: string) => v.toLowerCase().trim().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '')
 const bi = (r: Record<string, string>, k: string) => ({ en: r[k + '_en'] || '', ar: r[k + '_ar'] || '' })
 
-// Accepts youtu.be, youtube.com/watch?v=, /shorts/, /embed/ and /live/ links.
-function youtubeId(url?: string): string | null {
-  const m = (url || '').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/)
-  return m ? m[1] : null
+// Finds every YouTube link in the cell (youtu.be, watch?v=, /shorts/, /embed/, /live/).
+function youtubeIds(text?: string): string[] {
+  const re = /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^\s]*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/g
+  return [...new Set([...(text || '').matchAll(re)].map((m) => m[1]))]
 }
 
 async function build() {
@@ -76,7 +76,7 @@ async function build() {
     const why: string[] = []
     if (!r.family_name_en && !r.family_name_ar) why.push('no family name')
     if (!r.area) why.push('no area')
-    if (!r.story_en && !r.story_ar) why.push('no story')
+    if (!r.story_en && !r.story_ar && !r.current_situation_en && !r.current_situation_ar && !youtubeIds(r.video_url).length) why.push('no story, situation or video')
     if (seen.has(id)) why.push('duplicate id')
     if (why.length) { skipped.push(`  - "${id}": ${why.join(', ')}`); continue }
     seen.add(id)
@@ -87,7 +87,7 @@ async function build() {
       if (src) photo = { src, alt: bi(r, 'photo_alt') }
     }
 
-    if (r.video_url && !youtubeId(r.video_url)) console.warn(`  ! "${id}": video_url is not a YouTube link, so no video is shown.`)
+    if (r.video_url && !youtubeIds(r.video_url).length) console.warn(`  ! "${id}": video_url is not a YouTube link, so no video is shown.`)
 
     const wa = cleanNumber(r.whatsapp_number)
     const ph = cleanNumber(r.phone_number)
@@ -105,7 +105,7 @@ async function build() {
       story: bi(r, 'story'),
       situation: bi(r, 'current_situation'),
       photo,
-      video: youtubeId(r.video_url),
+      videos: youtubeIds(r.video_url),
       members: mem.filter((m) => slug(m.family_id || '') === id && (m.first_name_en || m.first_name_ar)).map((m) => ({
         name: { en: m.first_name_en, ar: m.first_name_ar },
         relation: m.relation ? relOf(m.relation) : null,
