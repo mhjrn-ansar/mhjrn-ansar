@@ -9,9 +9,9 @@ import { data } from './families/families.data'
 
 <HeroBox>
 
-# **Behind every headline are families with names, stories, and dreams.**
+# Muhajirin & Ansar Campaign
 
-This website is a place to meet families living in Gaza, Palestine. You can learn their names, read their stories, discover what they love, and see who they are beyond what they are going through.
+Providing a platform that strengthens the bonds of brotherhood between you and our brothers and sisters in Gaza, inspired by the brotherhood between the Muhajirin and Ansar
 
 [Meet the Families](/families/){.big-button}
 
@@ -23,8 +23,9 @@ This website is a place to meet families living in Gaza, Palestine. You can lear
 
 <PageBox>
 
-## Getting to know them, and reaching out
+## Introduction
 
-Some families have chosen to share a way to say hello, or a verified way to support them. You will find these at the bottom of their pages, after you have met them. [Read how it works](/faq).
+Our mission is to foster meaningful bonds of solidarity between Muslim families worldwide and those facing hardship, guided by the example of the Muhajirin and Ansar
+<iframe width="560" height="315" src="https://www.youtube.com/watch?v=7lhtZO8ceX8" frameborder="0" allowfullscreen></iframe>
 
 </PageBox>
