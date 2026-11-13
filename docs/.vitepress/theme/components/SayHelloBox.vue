@@ -13,13 +13,14 @@ const shownNumber = computed(() => displayNumber(props.family.contact.phone || p
 </script>
 
 <template>
-  <section class="box say-hello" aria-labelledby="hello-title">
-    <h2 id="hello-title">{{ t.hello }}</h2>
-    <p>
+  <div class="help-block say-hello">
+    <h3>{{ t.hello }}</h3>
+    <p class="help-lead">{{ t.helloLead }}</p>
+    <div class="help-actions">
       <a v-if="wa" class="big-button" :href="wa" target="_blank" rel="noopener">{{ t.wa }}</a>
       <a v-if="tel" class="big-button secondary" :href="tel">{{ t.call }}</a>
-    </p>
-    <p v-if="shownNumber">{{ t.number }}: <bdi dir="ltr" class="number">{{ shownNumber }}</bdi></p>
+    </div>
+    <p v-if="shownNumber" class="help-number">{{ t.number }}: <bdi dir="ltr" class="number">{{ shownNumber }}</bdi></p>
     <p class="safety">{{ t.safety }}</p>
-  </section>
+  </div>
 </template>
