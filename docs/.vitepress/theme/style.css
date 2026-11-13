@@ -56,6 +56,18 @@ html[dir='rtl'] body { font-size: 1.1rem; line-height: 1.95; }
 .big-button.secondary { background: var(--box); color: var(--vp-c-brand-1) !important; }
 .big-button:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(23, 80, 58, 0.3); }
 
+/* help status badge (also used in the legend and on profiles) */
+.status { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 12px; padding: 3px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; line-height: 1.5; background: #dcebd5; color: #17503a; }
+.status.s-helped { background: #eef0cf; color: #46560f; }
+.status.s-adopted { background: #f1e2d2; color: #6b3f1d; }
+.legend { margin: 0 0 24px; }
+.legend ul { display: grid; gap: 8px; margin: 0 0 8px; padding: 0; list-style: none; }
+.legend li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.legend .status { margin: 0; }
+.legend-text { font-size: 0.95rem; color: var(--vp-c-text-2); }
+.legend p { margin: 0; font-size: 0.95rem; color: var(--vp-c-text-2); }
+@media (min-width: 900px) { .legend ul { grid-template-columns: repeat(3, auto); justify-content: start; gap: 8px 32px; } }
+
 /* family cards: the same warm gold tint as the "Current situation" band,
    fading from light at the top to stronger at the bottom */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 24px; margin: 20px 0; }
