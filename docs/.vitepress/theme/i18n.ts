@@ -33,6 +33,10 @@ export const ui = {
     safety: 'Please be kind and respectful. We will never ask you to send money to a personal number. Only use support links listed on this page.',
     support: (n: string) => `If you would like to support the ${n} family`, openLink: 'Open the verified link',
     video: 'Watch', watchOn: 'Watch on YouTube',
+    profileLabel: 'Family profile', details: 'At a glance', factLocation: 'Location', factSize: 'Family size', factVideos: 'Videos',
+    factContact: 'Contact', factSupport: 'Support', factVerified: 'Verified on', factUpdated: 'Last updated', available: 'Available',
+    supportYes: 'Verified link', help: 'How to help', helloLead: 'A kind message can mean a lot to a family.',
+    videosNote: 'Videos shared with this profile.', videoCount: (n: number) => `${n} ${n === 1 ? 'video' : 'videos'}`, playVideo: 'Play video', videoOf: (n: number, m: number) => `Video ${n} of ${m}`,
     statFamilies: (n: number) => (n === 1 ? 'family introduced' : 'families introduced'), statPeople: 'people in total',
   },
   ar: {
@@ -45,6 +49,10 @@ export const ui = {
     safety: 'يرجى الالتزام باللطف والاحترام. لن نطلب منك أبداً إرسال أموال إلى رقم شخصي. استخدم فقط روابط الدعم المذكورة في هذه الصفحة.',
     support: (n: string) => `إذا أردت دعم عائلة ${n}`, openLink: 'افتح الرابط الموثّق',
     video: 'شاهد', watchOn: 'شاهد على يوتيوب',
+    profileLabel: 'ملف العائلة', details: 'نظرة سريعة', factLocation: 'الموقع', factSize: 'عدد الأفراد', factVideos: 'مقاطع الفيديو',
+    factContact: 'التواصل', factSupport: 'الدعم', factVerified: 'تم التحقق في', factUpdated: 'آخر تحديث', available: 'متاح',
+    supportYes: 'رابط موثّق', help: 'كيف تساعد', helloLead: 'رسالة لطيفة قد تعني الكثير لأي عائلة.',
+    videosNote: 'مقاطع فيديو مرفقة بهذا الملف.', videoCount: (n: number) => (n === 1 ? 'فيديو واحد' : n === 2 ? 'فيديوان' : `${n} فيديوهات`), playVideo: 'تشغيل الفيديو', videoOf: (n: number, m: number) => `الفيديو ${n} من ${m}`,
     statFamilies: (_n: number) => 'عائلة معرَّفة', statPeople: 'فرداً في المجموع',
   },
 }
