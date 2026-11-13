@@ -19,7 +19,10 @@ onMounted(() => {
 <template>
   <Layout>
     <template #layout-top>
-      <img v-if="!photoMissing" class="bg-photo" :src="withBase('/background.jpg')" alt="" aria-hidden="true" />
+      <template v-if="!photoMissing">
+        <img class="bg-photo bg-sides" :src="withBase('/background.jpg')" alt="" aria-hidden="true" />
+        <img class="bg-photo bg-top" :src="withBase('/background.jpg')" alt="" aria-hidden="true" />
+      </template>
       <svg v-else class="flag-bg" viewBox="0 0 900 450" aria-hidden="true" focusable="false">
         <rect width="900" height="150" fill="#000" />
         <rect y="150" width="900" height="150" fill="#fff" />
