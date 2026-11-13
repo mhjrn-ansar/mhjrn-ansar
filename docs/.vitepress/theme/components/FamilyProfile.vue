@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { withBase } from 'vitepress'
-import { useLang, pick, paragraphs, ui } from '../i18n'
+import { useLang, pick, paragraphs, ui, STATUS } from '../i18n'
 
 const props = defineProps<{ family: any }>()
 const { L, prefix } = useLang()
@@ -10,6 +10,7 @@ const f = computed(() => props.family)
 const name = computed(() => pick(f.value.name, L.value)?.text ?? f.value.id)
 const alt = computed(() => pick(f.value.photo?.alt, L.value)?.text ?? name.value)
 const area = computed(() => f.value.area[L.value] || f.value.area.en)
+const status = computed(() => STATUS[f.value.help])
 const intro = computed(() => pick(f.value.intro, L.value))
 const situation = computed(() => pick(f.value.situation, L.value))
 const story = computed(() => pick(f.value.story, L.value))
@@ -34,6 +35,7 @@ const playing = ref<Record<string, boolean>>({})
       <div class="p-head-text">
         <a class="back-link" :href="withBase(prefix + '/families/')">{{ t.back }}</a>
         <h1>{{ name }}</h1>
+        <p v-if="status" class="status" :class="'s-' + f.help"><span aria-hidden="true">{{ status.icon }}</span> {{ t[status.key] }}</p>
         <ul class="meta-row">
           <li>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
