@@ -201,17 +201,18 @@ summary { cursor: pointer; font-weight: 700; padding: 12px 0; min-height: 48px; 
   .card, .big-button { transition: none; }
 }
 
-/* your own picture: docs/public/background.jpg. Same soft fade-up as the flag. */
-.bg-photo { --flag-o: 0.16; position: fixed; top: 0; right: 0; width: min(55vw, 760px); height: 100vh; object-fit: cover; opacity: var(--flag-o); pointer-events: none; z-index: 0; animation: flag-up 2.8s ease-out both;
-  -webkit-mask-image: linear-gradient(to left, #000 35%, transparent); mask-image: linear-gradient(to left, #000 35%, transparent); }
-/* For a full-page background instead of a side picture, change the width above to 100vw and remove the two mask-image parts. */
-@media (max-width: 640px) { .bg-photo { --flag-o: 0.1; width: 100vw; } }
-
-/* logo in the top bar */
-.VPNavBarTitle .logo { height: 46px !important; width: auto; margin-inline-end: 4px; }
-/* If your logo is dark and hard to see on the green bar, add this line to turn it white: */
-/* .VPNavBarTitle .logo { filter: brightness(0) invert(1); } */
-.VPNavBarTitle .title { font-size: 20px !important; font-weight: 700; }
+/* your own picture (docs/public/background.jpg): shown only at the top of the page and in the side margins,
+   never behind the reading column. Same soft fade-up as before. */
+.bg-photo { --flag-o: 0.2; position: fixed; z-index: 0; object-fit: cover; opacity: var(--flag-o); pointer-events: none; animation: flag-up 2.8s ease-out both; }
+/* sides: fixed full-screen picture, hidden in the middle 1100px (where the text is) */
+.bg-sides { top: 0; left: 0; width: 100vw; height: 100vh;
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(50% - 620px), transparent calc(50% - 540px), transparent calc(50% + 540px), #000 calc(50% + 620px), #000 100%);
+  mask-image: linear-gradient(to right, #000 0, #000 calc(50% - 620px), transparent calc(50% - 540px), transparent calc(50% + 540px), #000 calc(50% + 620px), #000 100%); }
+/* top: a band at the very top of the page that scrolls away with it and fades out downwards */
+.bg-top { --flag-o: 0.14; position: absolute; top: 0; left: 0; width: 100%; height: 340px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 25%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0, #000 25%, transparent 100%); }
+@media (max-width: 640px) { .bg-top { --flag-o: 0.11; height: 240px; } }
 
 /* small phones: keep the top bar on one line */
 @media (max-width: 480px) {
