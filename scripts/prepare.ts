@@ -36,6 +36,8 @@ async function getCsv(name: keyof typeof SOURCES) {
   return res.text()
 }
 
+// Help status: not yet helped / helped before / already adopted (shown as a badge)
+const HELP: Record<string, string> = { 'not yet helped': 'new', 'helped before': 'helped', 'already adopted': 'adopted' }
 const yes = (v?: string) => (v || '').trim().toLowerCase() === 'yes'
 const slug = (v: string) => v.toLowerCase().trim().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '')
 const bi = (r: Record<string, string>, k: string) => ({ en: r[k + '_en'] || '', ar: r[k + '_ar'] || '' })
@@ -98,6 +100,7 @@ async function build() {
     families.push({
       id,
       featured: yes(r.featured),
+      help: HELP[(r.support_status || '').trim().toLowerCase()] || '',
       name: bi(r, 'family_name'),
       area: areaOf(r.area),
       size: Number(r.family_size) || null,
