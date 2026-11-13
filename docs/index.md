@@ -26,6 +26,7 @@ Providing a platform that strengthens the bonds of brotherhood between you and o
 ## Introduction
 
 Our mission is to foster meaningful bonds of solidarity between Muslim families worldwide and those facing hardship, guided by the example of the Muhajirin and Ansar
-<iframe width="560" height="315" src="https://www.youtube.com/watch?v=7lhtZO8ceX8" frameborder="0" allowfullscreen></iframe>
+[![
+Gaza brotherhood Campaign | Kempen Persaudaraan Gaza | حملة التبني العائلي في غزة](https://www.youtube.com/watch?v=7lhtZO8ceX8)](https://www.youtube.com/watch?v=7lhtZO8ceX8)
 
 </PageBox>
