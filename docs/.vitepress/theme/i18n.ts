@@ -32,7 +32,7 @@ export const ui = {
     hello: 'Say hello', wa: 'Message on WhatsApp', call: 'Call', number: 'Number',
     safety: 'Please be kind and respectful. We will never ask you to send money to a personal number. Only use support links listed on this page.',
     support: (n: string) => `If you would like to support the ${n} family`, openLink: 'Open the verified link',
-    video: 'Watch a video', watchOn: 'Watch on YouTube',
+    video: 'Watch', watchOn: 'Watch on YouTube',
     statFamilies: (n: number) => (n === 1 ? 'family introduced' : 'families introduced'), statPeople: 'people in total',
   },
   ar: {
@@ -44,7 +44,7 @@ export const ui = {
     hello: 'قل مرحباً', wa: 'راسلهم عبر واتساب', call: 'اتصل', number: 'الرقم',
     safety: 'يرجى الالتزام باللطف والاحترام. لن نطلب منك أبداً إرسال أموال إلى رقم شخصي. استخدم فقط روابط الدعم المذكورة في هذه الصفحة.',
     support: (n: string) => `إذا أردت دعم عائلة ${n}`, openLink: 'افتح الرابط الموثّق',
-    video: 'شاهد فيديو', watchOn: 'شاهد على يوتيوب',
+    video: 'شاهد', watchOn: 'شاهد على يوتيوب',
     statFamilies: (_n: number) => 'عائلة معرَّفة', statPeople: 'فرداً في المجموع',
   },
 }
