@@ -9,9 +9,11 @@ const note = computed(() => pick(props.support.note, L.value))
 </script>
 
 <template>
-  <section class="box support" aria-labelledby="support-title">
-    <h2 id="support-title">{{ t.support(name) }}</h2>
+  <div class="help-block support">
+    <h3>{{ t.support(name) }}</h3>
     <template v-if="note"><p v-for="p in paragraphs(note.text)" :key="p">{{ p }}</p></template>
-    <p><a class="big-button secondary" :href="support.link" target="_blank" rel="noopener noreferrer">{{ t.openLink }}</a></p>
-  </section>
+    <div class="help-actions">
+      <a class="big-button secondary" :href="support.link" target="_blank" rel="noopener noreferrer">{{ t.openLink }}</a>
+    </div>
+  </div>
 </template>
