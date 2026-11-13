@@ -54,12 +54,14 @@ const members = computed(() => f.value.members.map((m: any) => ({
       <p v-for="p in paragraphs(s.v!.text)" :key="p">{{ p }}</p>
     </section>
 
-    <section v-if="f.video" aria-labelledby="video-title">
+    <section v-if="f.videos && f.videos.length" aria-labelledby="video-title">
       <h2 id="video-title">{{ t.video }}</h2>
-      <div class="video-wrap">
-        <iframe :src="`https://www.youtube-nocookie.com/embed/${f.video}`" :title="`${t.video}: ${name}`" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      <div v-for="v in f.videos" :key="v" class="video-item">
+        <div class="video-wrap">
+          <iframe :src="`https://www.youtube-nocookie.com/embed/${v}`" :title="`${t.video}: ${name}`" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        </div>
+        <p><a :href="`https://www.youtube.com/watch?v=${v}`" target="_blank" rel="noopener">{{ t.watchOn }}</a></p>
       </div>
-      <p><a :href="`https://www.youtube.com/watch?v=${f.video}`" target="_blank" rel="noopener">{{ t.watchOn }}</a></p>
     </section>
 
     <SayHelloBox v-if="f.contact" :family="f" />
