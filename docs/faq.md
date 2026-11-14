@@ -200,6 +200,6 @@ Aid is the first step. Brotherhood, trust, and lasting compassion are the journe
 
 </details>
 
-# Our purpose is not simply to encourage people to join a group, but to help more people understand, learn, and carry forward the principles of transparent and accountable humanitarian assistance.
+## Our purpose is not simply to encourage people to join a group, but to help more people understand, learn, and carry forward the principles of transparent and accountable humanitarian assistance.
 
 </PageBox>
