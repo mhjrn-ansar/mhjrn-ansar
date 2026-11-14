@@ -1,4 +1,4 @@
-a---
+---
 layout: page
 title: Home
 ---
@@ -18,8 +18,6 @@ Providing a platform that strengthens the bonds of brotherhood between you and o
 </HeroBox>
 
 <PageBox><StatsStrip :cards="data.cards" /></PageBox>
-
-<FeaturedFamilies :cards="data.cards" />
 
 <section class="wrap intro-split">
 <div class="intro-text">
@@ -43,7 +41,7 @@ Our aim is for Muslim families from all over the world to be joined in brotherho
 
 ## The situation in Jabalia
 
-As we all know, the whole of Gaza is short of food, water and medicine.
+As we all know, the whole Gaza is short of food, water and medicine.
 
 The worst-affected area is the north, especially Jabalia. It is besieged from every direction by the Zionist occupier.
 
@@ -62,6 +60,12 @@ Choose any of the listed families and focus our giving on that family, who will 
 We need to get to know them first and ask them to record their situation there. (Please remember that they have to walk a long way to get internet, and pay roughly RM5 an hour for it.)
 
 If we are less able, we can share with other families or our extended family to help them.
+
+</PageBox>
+
+<FeaturedFamilies :cards="data.cards" />
+
+<PageBox>
 
 ## Why is this approach effective?
 
