@@ -32,12 +32,6 @@ const results = computed(() => {
 
 <template>
   <section class="page-box wide">
-    <div v-if="usedStatuses.length" class="legend">
-      <ul>
-        <li v-for="k in usedStatuses" :key="k"><span class="status" :class="'s-' + k"><span aria-hidden="true">{{ STATUS[k].icon }}</span> {{ t[STATUS[k].key] }}</span> <span class="legend-text">{{ t[STATUS[k].legend] }}</span></li>
-      </ul>
-      <p>{{ t.legendNote }}</p>
-    </div>
     <div class="filters">
       <div>
         <label for="q">{{ t.search }}</label>
