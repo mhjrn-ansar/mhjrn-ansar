@@ -235,3 +235,18 @@ summary { cursor: pointer; font-weight: 700; padding: 12px 0; min-height: 48px; 
   .VPNavBarTitle .logo { height: 38px !important; }
   .lang-switch { margin-inline: 6px; padding: 6px 10px; font-size: 0.8rem; }
 }
+
+/* home: introduction with the video beside the text on wide screens, stacked on phones */
+.intro-split { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 36px; animation: fade-up 0.8s ease-out backwards; }
+.intro-split h2 { margin: 0 0 14px; font-size: 1.6rem; line-height: 1.3; color: var(--vp-c-brand-1); }
+.intro-split h2::after { content: ''; display: block; width: 56px; height: 4px; margin-top: 8px; border-radius: 4px; background: var(--accent); }
+.intro-split p { margin: 0 0 14px; font-size: 1.1rem; line-height: 1.8; }
+.intro-video .video-ratio { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #0f3d2c; box-shadow: 0 6px 20px rgba(15, 61, 44, 0.22); }
+.intro-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.intro-video .video-note { margin: 8px 0 0; font-size: 0.95rem; }
+.intro-video .video-note a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+@media (min-width: 600px) { .intro-split { padding-block: 44px; } }
+@media (min-width: 900px) {
+  .intro-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; align-items: center; padding-block: 56px; }
+}
+@media (prefers-reduced-motion: reduce) { .intro-split { animation: none; } }
