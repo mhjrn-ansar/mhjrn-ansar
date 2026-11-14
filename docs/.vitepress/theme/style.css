@@ -267,21 +267,4 @@ summary { cursor: pointer; font-weight: 700; padding: 12px 0; min-height: 48px; 
 .filters label { color: var(--vp-c-brand-1); }
 .filters input, .filters select {
   min-height: 56px; padding: 10px 18px; font: inherit; font-size: 1.05rem; font-weight: 700; color: #17503a;
-  background-color: #f7e3b0; border: 2px solid #f7e3b0; border-radius: 12px; box-shadow: 0 3px 10px rgba(23, 80, 58, 0.25);
-  transition: box-shadow 0.2s, border-color 0.2s, filter 0.2s;
-}
-.filters select {
-  appearance: none; -webkit-appearance: none; padding-inline-end: 48px; cursor: pointer;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2317503a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat: no-repeat; background-position: right 16px center;
-}
-html[dir='rtl'] .filters select { background-position: left 16px center; }
-.filters input:hover, .filters select:hover { filter: brightness(1.04); box-shadow: 0 6px 16px rgba(23, 80, 58, 0.3); }
-.filters input:focus, .filters select:focus { border-color: #17503a; }
-.filters select option { background: #fffaf0; color: #1f1a14; font-weight: 600; }
-
-/* arrow on the hero button ("Meet the Families  ->") */
-.hero .big-button::after { content: '→'; display: inline-block; margin-inline-start: 10px; transition: transform 0.2s; }
-html[dir='rtl'] .hero .big-button::after { content: '←'; }
-.hero .big-button:hover::after { transform: translateX(4px); }
-html[dir='rtl'] .hero .big-button:hover::after { transform: translateX(-4px); }
+  background-color: #f7e3b0; border: 2px solid #f7e3b0; border-radius: 12px; box-shadow: 0 3
