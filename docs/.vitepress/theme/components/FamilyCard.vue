@@ -14,8 +14,8 @@ const alt = computed(() => pick(props.family.photo?.alt, L.value)?.text ?? name.
 </script>
 
 <template>
-  <article class="card">
-    <img v-if="family.photo" :src="withBase(family.photo.src)" :alt="alt" loading="lazy" />
+  <article class="card" :class="{ 'has-photo': family.photo }">
+    <img v-if="family.photo" class="card-photo" :src="withBase(family.photo.src)" :alt="alt" loading="lazy" />
     <p v-if="status" class="status" :class="'s-' + family.help"><span aria-hidden="true">{{ status.icon }}</span> {{ t[status.key] }}</p>
     <h3><a :href="withBase(`${prefix}/families/${family.id}`)">{{ name }}</a></h3>
     <p class="meta">{{ area }}<template v-if="family.size"> · {{ t.people(family.size) }}</template></p>
