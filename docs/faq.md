@@ -5,42 +5,80 @@ title: Questions
 
 <PageBox>
 
-# Questions and answers
+# FAQ
 
-<details><summary>How does this website work?</summary>
+## A. About the Campaign
 
-You can browse the families, search by name, and open any family's page to read their story. Nothing is sold and nothing is required of you.
+<details><summary>What is the Muhajirin & Ansar Campaign?</summary>
 
-</details>
+The Muhajirin & Ansar Campaign is a movement of brotherhood that connects families outside Gaza with families in need within Gaza. It began as an effort to provide direct assistance to a family and gradually grew through the involvement of the wider community.
 
-<details><summary>How are families added?</summary>
-
-Volunteers or relatives get in touch with our team (see the About page). We contact the family, confirm they agree, and check the text with them before it is published.
+Its purpose goes beyond providing temporary aid. It seeks to build lasting relationships of care, solidarity, and mutual support between families.
 
 </details>
 
-<details><summary>How can I help?</summary>
+<details><summary>Why is it called Muhajirin & Ansar?</summary>
 
-First, get to know them. If a family has chosen to share a way to say hello, you will see a "Say hello" section. If they have a verified support option, it appears at the bottom of their page.
+The name is inspired by the brotherhood between the Muhajirin and Ansar during the time of Prophet Muhammad (peace be upon him).
 
-</details>
-
-<details><summary>How do you verify families?</summary>
-
-*(Explain your real verification steps here.)*
+The Muhajirin migrated from Makkah to Madinah, while the Ansar welcomed and supported them. Similarly, this campaign seeks to connect families in Gaza with families around the world who are willing to support them.
 
 </details>
 
-<details><summary>Is it safe to message a family?</summary>
+<details><summary>What is the campaign's main objective?</summary>
 
-Please be kind and respectful. We will never ask you to send money to a personal number. Only use support links that are listed on the family's page.
+Our vision is to transform temporary humanitarian assistance into a lasting movement of brotherhood.
+
+While providing food, financial assistance, and essential supplies remains important, our greater goal is to establish lasting connections between families so that the people of Gaza are not forgotten when media attention fades.
+
+</details>
+
+<details><summary>Is this campaign an NGO or a charitable organisation?</summary>
+
+No. The campaign is not an NGO, foundation, or crowdfunding platform. It began as a direct assistance initiative between individuals and families and has since developed into a community-driven movement.
 
 </details>
 
-<details><summary>Is my privacy and the family's privacy protected?</summary>
+## B. Participation & Family Sponsorship
 
-We only show a general area, never an address. Photos and phone numbers appear only with the family's consent. A family can ask us to change or remove their page at any time.
+<details><summary>Who can participate in the campaign?</summary>
+
+Anyone who wishes to help according to their means is welcome. Participation is not limited to financial contributions. You can also contribute through your time, skills, prayers, sharing information, or helping connect families.
 
 </details>
+
+<details><summary>Do I have to adopt a family to participate?</summary>
+
+No. Connecting one Ansar family with one Muhajir family is an encouraged approach, but it is not compulsory.
+
+You may support a specific family, contribute towards general assistance, help with emergency cases, or participate in other ways according to your abilities.
+
+</details>
+
+<details><summary>Is there a minimum donation or monthly commitment?</summary>
+
+No. There is no mandatory minimum contribution, and monthly donations are not compulsory.
+
+Every contribution should be based on your financial circumstances. Even small, consistent contributions can make a meaningful difference.
+
+</details>
+
+<details><summary>What does it mean to adopt a family?</summary>
+
+Adopting a family means establishing an ongoing support relationship with an identified family in Gaza.
+
+Donors can follow the family's circumstances, understand their needs, and provide regular assistance if they are willing and financially able.
+
+</details>
+
+<details><summary>Can I choose which family I want to support?</summary>
+
+Yes. Donors may express their preferences based on the available family profiles.
+
+However, selection should also consider the family's actual needs, the credibility of the available information, and the funds available. Families facing severe hardship should not be overlooked simply because they receive less public attention.
+
+</details>
+
+## C. Recipient Families & Verification
 
 </PageBox>
