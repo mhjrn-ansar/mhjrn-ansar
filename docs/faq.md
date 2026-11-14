@@ -81,4 +81,27 @@ However, selection should also consider the family's actual needs, the credibili
 
 ## C. Recipient Families & Verification
 
+<details><summary>How are families in Gaza identified?</summary>
+
+Families are identified through information about their identities, household members, living conditions, and needs.
+
+Recommendations may come from relatives or neighbours who personally know the families. Available information is assessed and verified to a reasonable extent, taking into account the difficult circumstances in Gaza.
+
+</details>
+
+<details><summary>Who receives priority for assistance?</summary>
+
+Priority is given to families facing the greatest hardship, including:
+
+- Widows and families who have lost their primary breadwinner.
+- Orphans, particularly those with urgent needs.
+- Families without sufficient income or livelihood.
+- Families with many children and dependants.
+- Individuals who are ill, living with disabilities, or unable to work.
+- Displaced families who have lost their homes.
+
+The final selection depends on the family's circumstances and the funds available.
+
+</details>
+
 </PageBox>
