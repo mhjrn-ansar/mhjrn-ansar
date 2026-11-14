@@ -9,11 +9,9 @@ import { data } from '../families/families.data'
 
 <HeroBox>
 
-# خلف كل عنوان إخباري عائلات لها أسماء وقصص وأحلام.
+# حملة المهاجرين والأنصار
 
-هذا الموقع مكان للتعرّف على عائلات تعيش في غزة، فلسطين. يمكنك أن تعرف أسماءهم، وتقرأ قصصهم، وتكتشف ما يحبّونه، وتراهم كما هم، بعيداً عمّا يمرّون به.
-
-كل عائلة هنا اختارت أن تُعرَّف بنفسها، وتُنشر كلماتها بموافقتها.
+منصّة تقوّي روابط الأخوّة بينك وبين إخواننا وأخواتنا في غزة، مستلهمةً من الأخوّة بين المهاجرين والأنصار
 
 [تعرّف على العائلات](/ar/families/){.big-button}
 
@@ -21,12 +19,22 @@ import { data } from '../families/families.data'
 
 <PageBox><StatsStrip :cards="data.cards" /></PageBox>
 
-<FeaturedFamilies :cards="data.cards" />
+<section class="wrap intro-split">
+<div class="intro-text">
 
-<PageBox>
+## مقدمة
 
-## التعرّف عليهم، ثم التواصل
+حملة تبنّي الأسر في جباليا
 
-اختارت بعض العائلات أن تشارك وسيلة لإلقاء التحية، أو طريقة موثّقة لدعمها. ستجد ذلك في أسفل صفحاتها، بعد أن تتعرّف عليها. [اقرأ كيف يعمل الموقع](/ar/faq).
+هدفنا أن ترتبط الأسر المسلمة من جميع أنحاء العالم برابط الأخوّة مع كل الأسر المسلمة المظلومة، كأخوّة **المهاجرين والأنصار**.
 
-</PageBox>
+</div>
+<div class="intro-video">
+<div class="video-ratio">
+<iframe src="https://www.youtube-nocookie.com/embed/7lhtZO8ceX8" title="فيديو حملة المهاجرين والأنصار" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<p class="video-note"><a href="https://www.youtube.com/watch?v=7lhtZO8ceX8" target="_blank" rel="noopener">الفيديو لا يعمل؟ شاهده على يوتيوب</a></p>
+</div>
+</section>
+
+<FeaturedFamilies :cards="data.cards" :count="2" />
