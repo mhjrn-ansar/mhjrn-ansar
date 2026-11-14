@@ -2,6 +2,7 @@ import { onMounted, onBeforeUnmount, watch, nextTick } from 'vue'
 import { useRoute } from 'vitepress'
 
 // Things that fade up when they scroll into view, and fade back down when they leave.
+// We use data-attributes (not CSS classes) because Vue rewrites class names when it re-renders.
 const TARGETS = '.hero, .page-box, .intro-split, .band, .p-head, .card, .stats, details, .video'
 
 export function useScrollReveal() {
@@ -14,9 +15,9 @@ export function useScrollReveal() {
   function scan() {
     if (!io) return
     document.querySelectorAll(TARGETS).forEach((el) => {
-      if (el.classList.contains('reveal')) return
+      if (el.hasAttribute('data-reveal')) return
       if (el.classList.contains('page-box') && el.closest('.hero')) return // the hero moves as one piece
-      el.classList.add('reveal')
+      el.setAttribute('data-reveal', '')
       io!.observe(el)
     })
   }
@@ -27,9 +28,10 @@ export function useScrollReveal() {
       root.classList.remove('reveal-pre')
       return
     }
+    // threshold 0: an element counts as "in view" as soon as its top edge enters, however tall it is
     io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.target.classList.toggle('is-visible', e.isIntersecting)),
-      { threshold: 0.08, rootMargin: '0px 0px -6% 0px' },
+      (entries) => entries.forEach((e) => e.target.toggleAttribute('data-in', e.isIntersecting)),
+      { threshold: 0, rootMargin: '0px 0px -8% 0px' },
     )
     scan()
     root.classList.remove('reveal-pre')
@@ -38,6 +40,10 @@ export function useScrollReveal() {
       raf = requestAnimationFrame(scan)
     })
     mo.observe(document.querySelector('.VPContent') || document.body, { childList: true, subtree: true })
+    // safety net: if nothing became visible after 2s, show everything instead of a blank page
+    setTimeout(() => {
+      if (!document.querySelector('[data-in]')) document.querySelectorAll('[data-reveal]').forEach((el) => el.setAttribute('data-in', ''))
+    }, 2000)
   })
   watch(() => route.path, () => nextTick(scan))
   onBeforeUnmount(() => { io?.disconnect(); mo?.disconnect() })
