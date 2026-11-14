@@ -89,19 +89,21 @@ Recommendations may come from relatives or neighbours who personally know the fa
 
 </details>
 
-<details><summary>Who receives priority for assistance?</summary>
+<details>
+  <summary>Who receives priority for assistance?</summary>
 
-Priority is given to families facing the greatest hardship, including:
+  <p>Priority is given to families facing the greatest hardship, including:</p>
 
-- Widows and families who have lost their primary breadwinner.
-- Orphans, particularly those with urgent needs.
-- Families without sufficient income or livelihood.
-- Families with many children and dependants.
-- Individuals who are ill, living with disabilities, or unable to work.
-- Displaced families who have lost their homes.
+  <ul style="line-height: 1.8;">
+    <li style="margin-bottom: 10px;">Widows and families who have lost their primary breadwinner.</li>
+    <li style="margin-bottom: 10px;">Orphans, particularly those with urgent needs.</li>
+    <li style="margin-bottom: 10px;">Families without sufficient income or livelihood.</li>
+    <li style="margin-bottom: 10px;">Families with many children and dependants.</li>
+    <li style="margin-bottom: 10px;">Individuals who are ill, living with disabilities, or unable to work.</li>
+    <li>Displaced families who have lost their homes.</li>
+  </ul>
 
-The final selection depends on the family's circumstances and the funds available.
-
+  <p>The final selection depends on the family's circumstances and the funds available.</p>
 </details>
 
 </PageBox>
