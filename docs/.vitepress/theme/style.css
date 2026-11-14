@@ -253,10 +253,10 @@ summary { cursor: pointer; font-weight: 700; padding: 12px 0; min-height: 48px; 
 
 /* scroll reveal: items fade up as they come into view and fade back down as they leave */
 html.reveal-pre :is(.hero, .page-box, .intro-split, .band, .p-head, .card, .stats, details, .video),
-.reveal { opacity: 0; transform: translateY(32px); }
-.reveal { transition: opacity 0.7s ease, transform 0.7s ease; will-change: opacity, transform; }
-.reveal.is-visible { opacity: 1; transform: none; transition-delay: calc(var(--i, 0) * 70ms); }
+[data-reveal] { opacity: 0; transform: translateY(32px); }
+[data-reveal] { transition: opacity 0.7s ease, transform 0.7s ease; will-change: opacity, transform; }
+[data-reveal][data-in] { opacity: 1; transform: none; transition-delay: calc(var(--i, 0) * 70ms); }
 .profile, .card, .page-box, .intro-split { animation: none !important; } /* the scroll fade replaces the old load animation */
 @media (prefers-reduced-motion: reduce) {
-  html.reveal-pre :is(.hero, .page-box, .intro-split, .band, .p-head, .card, .stats, details, .video), .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  html.reveal-pre :is(.hero, .page-box, .intro-split, .band, .p-head, .card, .stats, details, .video), [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
