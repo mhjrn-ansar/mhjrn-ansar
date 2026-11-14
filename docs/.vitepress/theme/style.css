@@ -251,12 +251,36 @@ summary { cursor: pointer; font-weight: 700; padding: 12px 0; min-height: 48px; 
 }
 @media (prefers-reduced-motion: reduce) { .intro-split { animation: none; } }
 
-/* scroll reveal: items fade up as they come into view and fade back down as they leave */
-html.reveal-pre :is(.hero, .page-box, .intro-split, .band, .p-head, .card, .stats, details, .video),
-[data-reveal] { opacity: 0; transform: translateY(32px); }
-[data-reveal] { transition: opacity 0.7s ease, transform 0.7s ease; will-change: opacity, transform; }
-[data-reveal][data-in] { opacity: 1; transform: none; transition-delay: calc(var(--i, 0) * 70ms); }
-.profile, .card, .page-box, .intro-split { animation: none !important; } /* the scroll fade replaces the old load animation */
-@media (prefers-reduced-motion: reduce) {
-  html.reveal-pre :is(.hero, .page-box, .intro-split, .band, .p-head, .card, .stats, details, .video), [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+/* ===== animation on every page (pure CSS, no scripts) ===== */
+/* everywhere: blocks fade up when the page opens, cards one after another */
+.hero, .page-box, .intro-split, .band, .p-head, .stats, .filters, .card, .video, details { animation: fade-up 0.8s ease-out backwards; }
+.card { animation-delay: calc(var(--i, 0) * 80ms + 150ms); }
+.profile, .hero .page-box { animation: none; }
+/* phones and browsers that support it: blocks also fade up as you scroll down to them, and fade back down as you scroll up */
+@supports (animation-timeline: view()) {
+  .page-box, .intro-split, .band, .stats, .filters, .card, .video, details {
+    animation: fade-up linear both; animation-timeline: view(); animation-range: entry 0px entry 260px;
+  }
+  .card { animation-delay: 0s; }
+  .profile, .hero .page-box { animation: none; }
 }
+@media (prefers-reduced-motion: reduce) {
+  .hero, .page-box, .intro-split, .band, .p-head, .stats, .filters, .card, .video, details, .profile { animation: none !important; }
+}
+
+/* ===== search and filter controls: same look as the "Meet the Families" button ===== */
+.filters label { color: var(--vp-c-brand-1); }
+.filters input, .filters select {
+  min-height: 56px; padding: 10px 18px; font: inherit; font-size: 1.05rem; font-weight: 700; color: #17503a;
+  background-color: #f7e3b0; border: 2px solid #f7e3b0; border-radius: 12px; box-shadow: 0 3px 10px rgba(23, 80, 58, 0.25);
+  transition: box-shadow 0.2s, border-color 0.2s, filter 0.2s;
+}
+.filters select {
+  appearance: none; -webkit-appearance: none; padding-inline-end: 48px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2317503a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center;
+}
+html[dir='rtl'] .filters select { background-position: left 16px center; }
+.filters input:hover, .filters select:hover { filter: brightness(1.04); box-shadow: 0 6px 16px rgba(23, 80, 58, 0.3); }
+.filters input:focus, .filters select:focus { border-color: #17503a; }
+.filters select option { background: #fffaf0; color: #1f1a14; font-weight: 600; }
