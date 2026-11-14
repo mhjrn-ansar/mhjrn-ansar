@@ -251,21 +251,16 @@ summary { cursor: pointer; font-weight: 700; padding: 12px 0; min-height: 48px; 
 }
 @media (prefers-reduced-motion: reduce) { .intro-split { animation: none; } }
 
-/* ===== animation on every page (pure CSS, no scripts) ===== */
-/* everywhere: blocks fade up when the page opens, cards one after another */
-.hero, .page-box, .intro-split, .band, .p-head, .stats, .filters, .card, .video, details { animation: fade-up 0.8s ease-out backwards; }
+/* ===== animation: content fades up when a page opens. The big coloured bands (hero, situation, how to help) stay still; only the text inside moves. ===== */
+.p-head, .page-box, .intro-split, .stats, .filters, .card, .video, details, .band .wrap { animation: fade-up 0.8s ease-out backwards; }
+.hero h1, .hero p { animation: fade-up 0.8s ease-out backwards; }
+.hero h1 { animation-delay: 0.1s; }
+.hero p:nth-of-type(1) { animation-delay: 0.25s; }
+.hero p:nth-of-type(2) { animation-delay: 0.4s; }
 .card { animation-delay: calc(var(--i, 0) * 80ms + 150ms); }
-.profile, .hero .page-box { animation: none; }
-/* phones and browsers that support it: blocks also fade up as you scroll down to them, and fade back down as you scroll up */
-@supports (animation-timeline: view()) {
-  .page-box, .intro-split, .band, .stats, .filters, .card, .video, details {
-    animation: fade-up linear both; animation-timeline: view(); animation-range: entry 0px entry 260px;
-  }
-  .card { animation-delay: 0s; }
-  .profile, .hero .page-box { animation: none; }
-}
+.hero .page-box, .profile { animation: none; }
 @media (prefers-reduced-motion: reduce) {
-  .hero, .page-box, .intro-split, .band, .p-head, .stats, .filters, .card, .video, details, .profile { animation: none !important; }
+  .p-head, .page-box, .intro-split, .stats, .filters, .card, .video, details, .band .wrap, .hero h1, .hero p, .profile { animation: none !important; }
 }
 
 /* ===== search and filter controls: same look as the "Meet the Families" button ===== */
@@ -284,3 +279,9 @@ html[dir='rtl'] .filters select { background-position: left 16px center; }
 .filters input:hover, .filters select:hover { filter: brightness(1.04); box-shadow: 0 6px 16px rgba(23, 80, 58, 0.3); }
 .filters input:focus, .filters select:focus { border-color: #17503a; }
 .filters select option { background: #fffaf0; color: #1f1a14; font-weight: 600; }
+
+/* arrow on the hero button ("Meet the Families  ->") */
+.hero .big-button::after { content: '→'; display: inline-block; margin-inline-start: 10px; transition: transform 0.2s; }
+html[dir='rtl'] .hero .big-button::after { content: '←'; }
+.hero .big-button:hover::after { transform: translateX(4px); }
+html[dir='rtl'] .hero .big-button:hover::after { transform: translateX(-4px); }
