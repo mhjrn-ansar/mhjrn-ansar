@@ -1,0 +1,8 @@
+node_modules
+.env
+docs/.vitepress/cache
+docs/.vitepress/dist
+data/site.json
+docs/public/images/families/*
+!docs/public/images/families/.gitkeep
+docs/public/bot-faq.json
