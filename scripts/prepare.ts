@@ -5,6 +5,7 @@ import path from 'node:path'
 import { parseCsv } from './csv.ts'
 import { cleanNumber } from './contact.ts'
 import { downloadPhoto } from './images.ts'
+import { rowsToFaq } from './faq.ts'
 
 const root = process.cwd()
 const OUT = path.join(root, 'data/site.json')
@@ -48,6 +49,32 @@ function youtubeIds(text?: string): string[] {
   return [...new Set([...(text || '').matchAll(re)].map((m) => m[1]))]
 }
 
+const GROUP_URL = 'https://chat.whatsapp.com/FiqXQTpObxHHVSxO60TqOf?s=cl&p=a&mlu=4&ilr=4'
+const TEAM_URL = 'https://wa.me/601156242491'
+
+// The chat bot's questions and answers (sheet tab "FAQ", or the built-in copy in data/faq-default.csv).
+// A problem here never stops the build: the bot just uses the built-in FAQ.
+async function buildBot(setting: Record<string, string>) {
+  let text = ''
+  const url = process.env.SHEET_FAQ_CSV
+  if (url) {
+    try {
+      const res = await fetch(url)
+      if (!res.ok) throw new Error('HTTP ' + res.status)
+      text = await res.text()
+    } catch (e) {
+      console.warn(`  ! Could not read the FAQ tab (${(e as Error).message}). Using the built-in FAQ instead.`)
+    }
+  }
+  if (!text) text = fs.readFileSync(path.join(root, 'data/faq-default.csv'), 'utf8')
+  const faq = rowsToFaq(parseCsv(text))
+  const http = (v?: string, d = '') => (/^https?:\/\//.test((v || '').trim()) ? v!.trim() : d)
+  const settings = { logUrl: http(setting.bot_log_url), contactUrl: http(setting.bot_contact_url, TEAM_URL), groupUrl: http(setting.bot_group_url, GROUP_URL) }
+  fs.mkdirSync(path.join(root, 'docs/public'), { recursive: true })
+  fs.writeFileSync(path.join(root, 'docs/public/bot-faq.json'), JSON.stringify({ settings, faq }))
+  console.log(`Chat bot ready: ${faq.length} questions${settings.logUrl ? ', logging on' : ', logging off'}.`)
+}
+
 async function build() {
   if (useSample && (process.env.CF_PAGES || process.env.NETLIFY || process.env.CI)) {
     throw new Error('The four SHEET_..._CSV links are missing in the hosting settings (Cloudflare: Settings > Variables and Secrets). Without them the site would show the sample families.')
@@ -61,6 +88,8 @@ async function build() {
     showContact: yes(settingMap.show_contact_buttons),
     showPhotos: settingMap.show_photos === undefined ? true : yes(settingMap.show_photos),
   }
+
+  try { await buildBot(settingMap) } catch (e) { console.warn('  ! Chat bot data skipped: ' + (e as Error).message) }
 
   const areas = lists.filter((r) => r.area_code).map((r) => ({ code: r.area_code, en: r.area_en, ar: r.area_ar }))
   const rels = lists.filter((r) => r.relation_code).map((r) => ({ code: r.relation_code, en: r.relation_en, ar: r.relation_ar }))
