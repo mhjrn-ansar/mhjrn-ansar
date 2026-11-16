@@ -3,6 +3,7 @@ import { onMounted, ref } from 'vue'
 import { withBase } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import LanguageSwitch from './components/LanguageSwitch.vue'
+import AskBot from './components/AskBot.vue'
 
 const { Layout } = DefaultTheme
 
@@ -30,6 +31,7 @@ onMounted(() => {
         <polygon points="0,0 300,225 0,450" fill="#ee2a35" />
       </svg>
     </template>
+    <template #layout-bottom><AskBot /></template>
     <template #nav-bar-content-after><LanguageSwitch /></template>
     <template #nav-screen-content-after><LanguageSwitch /></template>
   </Layout>
