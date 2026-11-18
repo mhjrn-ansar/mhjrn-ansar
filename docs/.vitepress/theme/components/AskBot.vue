@@ -23,6 +23,7 @@ const { L } = useLang()
 const t = computed(() => S[L.value])
 
 const open = ref(false)
+const closing = ref(false)
 const loading = ref(false)
 const failed = ref(false)
 const input = ref('')
@@ -158,15 +159,22 @@ async function openPanel() {
   panel.value?.focus()
 }
 
-// closing ends the chat: the next time it is opened it starts fresh, with new popular questions
+// closing ends the chat: the window fades down, then the next time it is opened it starts fresh with new popular questions
 function closePanel() {
+  if (closing.value) return
   messages.value.forEach((m) => { if (m.role === 'bot') clearTimers(m) })
-  messages.value = []
-  input.value = ''
-  live.value = ''
-  open.value = false
   document.documentElement.classList.remove('ask-open')
-  nextTick(() => launcher.value?.focus())
+  const done = () => {
+    messages.value = []
+    input.value = ''
+    live.value = ''
+    open.value = false
+    closing.value = false
+    nextTick(() => launcher.value?.focus())
+  }
+  if (reduced()) { done(); return }
+  closing.value = true
+  window.setTimeout(done, 300)
 }
 
 function answer(id: number | string, query: string, lang: Lang, related: Opt[] = []) {
@@ -234,7 +242,7 @@ onBeforeUnmount(() => {
       <span>{{ t.button }}</span>
     </button>
 
-    <div v-if="open" ref="panel" class="ask-panel" role="dialog" aria-modal="true" :aria-label="t.title" tabindex="-1" @keydown.esc="closePanel">
+    <div v-if="open" ref="panel" class="ask-panel" :class="{ 'is-closing': closing }" role="dialog" aria-modal="true" :aria-label="t.title" tabindex="-1" @keydown.esc="closePanel">
       <header class="ask-head">
         <h2>{{ t.title }}</h2>
         <button class="ask-close" type="button" @click="closePanel"><span aria-hidden="true">✕</span> {{ t.close }}</button>
@@ -319,6 +327,7 @@ onBeforeUnmount(() => {
 html.ask-open { overflow: hidden; }
 .ask-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @keyframes ask-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes ask-down { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(24px); } }
 @keyframes ask-dot { 0%, 80%, 100% { transform: translateY(0); opacity: 0.35; } 40% { transform: translateY(-5px); opacity: 1; } }
 
 .ask-launch { position: fixed; z-index: 60; inset-inline-end: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: inline-flex; align-items: center; gap: 10px; min-height: 58px; padding: 0 22px; border: 0; border-radius: 999px; background: #17503a; color: #fff7e6; font: inherit; font-size: 1.05rem; font-weight: 700; cursor: pointer; box-shadow: 0 6px 20px rgba(15, 61, 44, 0.4); animation: ask-up 0.6s ease-out 0.5s backwards; }
@@ -328,6 +337,7 @@ html.ask-open { overflow: hidden; }
 /* the chat: the same pale gold as the "Meet the Families" button */
 .ask-panel { position: fixed; z-index: 70; inset: 0; display: flex; flex-direction: column; background: #f7e3b0; color: #1f1a14; font-size: 1.05rem; line-height: 1.6; animation: ask-up 0.4s ease-out; }
 .ask-panel:focus { outline: none; }
+.ask-panel.is-closing { animation: ask-down 0.3s ease-in forwards; pointer-events: none; }
 .ask-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; background: #0f3d2c; border-bottom: 4px solid #b4432b; color: #fff7e6; }
 .ask-head h2 { margin: 0; padding: 0; border: 0; font-size: 1.1rem; line-height: 1.3; color: #fff7e6; }
 .ask-close { display: inline-flex; flex: none; align-items: center; gap: 8px; white-space: nowrap; min-height: 48px; padding: 0 16px; border: 2px solid #fff7e6; border-radius: 10px; background: transparent; color: #fff7e6; font: inherit; font-weight: 700; cursor: pointer; }
@@ -368,4 +378,4 @@ html.ask-open { overflow: hidden; }
   .ask-launch, .ask-panel, .ask-msg, .ask-extra, .ask-dots span { animation: none !important; }
 }
 @media (prefers-reduced-motion: no-preference) { .ask-chip, .ask-launch { transition: background 0.2s; } }
-</style>
+</style
