@@ -43,6 +43,4 @@ This is an open programme. It is not run by any foundation, individual or middle
 
 We will create a community group to share each other's experiences about giving help to them in a safer way, so that it reaches those who deserve it.
 
-**Who runs this site.** *(Write here who manages the platform: names or the organisation, and how to reach you.)*
-
 </PageBox>
