@@ -39,7 +39,8 @@ If we are less able, we can share with other families or our extended family to 
 
 This is an open programme. It is not run by any foundation, individual or middleman. Your help is sent directly by you to them. For more information, please contact:
 
-[Contact us](https://wa.me/601156242491){.big-button}
+#
+[Ask us]([https://wa.me/601156242491](https://chat.whatsapp.com/FiqXQTpObxHHVSxO60TqOf?s=cl&p=a&mlu=4&ilr=4)){.big-button}
 
 We will create a community group to share each other's experiences about giving help to them in a safer way, so that it reaches those who deserve it.
 
