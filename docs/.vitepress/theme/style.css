@@ -32,8 +32,6 @@ html[dir='rtl'] body { font-size: 1.1rem; line-height: 1.95; }
 .VPNavBar { --vp-c-text-1: #fff4de; --vp-c-text-2: #f3e2c0; --vp-c-brand-1: #ffd98a; --vp-c-divider: #2c6a50; }
 .VPNav .VPNavBar { border-bottom: 4px solid var(--accent); }
 .VPNavBarMenuLink { font-size: 16px !important; font-weight: 600 !important; }
-.VPNavBarTranslations, .VPNavScreenTranslations { display: none !important; }
-.lang-switch { display: inline-block; margin-inline: 12px; padding: 8px 16px; border: 2px solid var(--vp-c-brand-1); border-radius: 10px; font-weight: 700; text-decoration: none; }
 
 /* hero band on the home page */
 .hero { position: relative; z-index: 1; background: linear-gradient(135deg, #0f3d2c 0%, #17503a 55%, #2a7a58 100%); color: #fff7e6; border-bottom: 6px solid var(--accent); border-radius: 0 0 32px 32px; }
@@ -233,7 +231,6 @@ summary { cursor: pointer; font-weight: 700; padding: 12px 0; min-height: 48px; 
   .VPNavBarTitle .title { min-width: 0; font-size: 15px !important; }
   .VPNavBarTitle .title span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .VPNavBarTitle .logo { height: 38px !important; }
-  .lang-switch { margin-inline: 6px; padding: 6px 10px; font-size: 0.8rem; }
 }
 
 /* home: introduction with the video beside the text on wide screens, stacked on phones */
@@ -267,4 +264,41 @@ summary { cursor: pointer; font-weight: 700; padding: 12px 0; min-height: 48px; 
 .filters label { color: var(--vp-c-brand-1); }
 .filters input, .filters select {
   min-height: 56px; padding: 10px 18px; font: inherit; font-size: 1.05rem; font-weight: 700; color: #17503a;
-  background-color: #f7e3b0; border: 2px solid #f7e3b0; border-radius: 12px; box-shadow: 0 3
+  background-color: #f7e3b0; border: 2px solid #f7e3b0; border-radius: 12px; box-shadow: 0 3px 10px rgba(23, 80, 58, 0.25);
+  transition: box-shadow 0.2s, border-color 0.2s, filter 0.2s;
+}
+.filters select {
+  appearance: none; -webkit-appearance: none; padding-inline-end: 48px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2317503a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center;
+}
+html[dir='rtl'] .filters select { background-position: left 16px center; }
+.filters input:hover, .filters select:hover { filter: brightness(1.04); box-shadow: 0 6px 16px rgba(23, 80, 58, 0.3); }
+.filters input:focus, .filters select:focus { border-color: #17503a; }
+.filters select option { background: #fffaf0; color: #1f1a14; font-weight: 600; }
+
+/* arrow on the hero button ("Meet the Families  ->") */
+.hero .big-button::after { content: '→'; display: inline-block; margin-inline-start: 10px; transition: transform 0.2s; }
+html[dir='rtl'] .hero .big-button::after { content: '←'; }
+.hero .big-button:hover::after { transform: translateX(4px); }
+html[dir='rtl'] .hero .big-button:hover::after { transform: translateX(-4px); }
+
+/* ===== family card photo: sits on the right (left in Arabic) and fades softly into the card ===== */
+.card { isolation: isolate; }
+.card.has-photo { min-height: 250px; }
+.card .card-photo { position: absolute; z-index: -1; top: 0; bottom: 0; inset-inline-end: 0; width: 52%; height: 100%; margin: 0; aspect-ratio: auto; border-radius: 0; object-fit: cover; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to left, #000 20%, rgba(0, 0, 0, 0.55) 55%, transparent 100%); mask-image: linear-gradient(to left, #000 20%, rgba(0, 0, 0, 0.55) 55%, transparent 100%); }
+html[dir='rtl'] .card .card-photo { -webkit-mask-image: linear-gradient(to right, #000 20%, rgba(0, 0, 0, 0.55) 55%, transparent 100%); mask-image: linear-gradient(to right, #000 20%, rgba(0, 0, 0, 0.55) 55%, transparent 100%); }
+.card.has-photo > :not(.card-photo) { max-width: 66%; }
+
+/* search and filter text: softer */
+.filters input, .filters select { color: rgba(23, 80, 58, 0.75); }
+.filters select option { color: #1f1a14; }
+
+/* language menu (the three dots / language icon): dark readable text on a light menu, bigger tap targets */
+.VPNavBar .VPMenu { --vp-c-text-1: #1f1a14; --vp-c-text-2: #43392d; --vp-c-brand-1: #17503a; --vp-c-brand-2: #17503a; --vp-c-bg-elv: #fffaf0; --vp-c-divider: #d8c8a8; }
+.VPMenu .VPMenuLink a, .VPMenu .VPMenuLink .link { display: flex; align-items: center; min-height: 48px; font-size: 1rem; font-weight: 700; }
+.VPMenu .VPMenuLink .active, .VPMenu .VPMenuLink a.active { color: #17503a; background: #dcebd5; }
+.VPNavScreenTranslations .title, .VPNavScreenTranslations .link { font-size: 1.05rem; }
+/* Malay is not translated yet: visible, but cannot be clicked */
+.VPNav a[aria-disabled='true'] { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
