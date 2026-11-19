@@ -378,4 +378,4 @@ html.ask-open { overflow: hidden; }
   .ask-launch, .ask-panel, .ask-msg, .ask-extra, .ask-dots span { animation: none !important; }
 }
 @media (prefers-reduced-motion: no-preference) { .ask-chip, .ask-launch { transition: background 0.2s; } }
-</style
+</style>
