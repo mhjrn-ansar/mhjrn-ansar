@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { withBase } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
-import LanguageSwitch from './components/LanguageSwitch.vue'
 import AskBot from './components/AskBot.vue'
 
 const { Layout } = DefaultTheme
@@ -10,6 +9,32 @@ const { Layout } = DefaultTheme
 // If docs/public/background.jpg exists it is shown at the side.
 // If not, the soft Palestinian flag is shown instead.
 const photoMissing = ref(false)
+// The Malay version is not translated yet: it is listed in the language menu but cannot be clicked.
+let watcher: MutationObserver | null = null
+let raf = 0
+function lockMalay() {
+  document.querySelectorAll('.VPNav a[href]').forEach((a) => {
+    if (/\/ms(\/|$)/.test(a.getAttribute('href') || '') && !a.hasAttribute('aria-disabled')) {
+      a.setAttribute('aria-disabled', 'true')
+      a.setAttribute('tabindex', '-1')
+    }
+  })
+}
+function blockLocked(e: Event) {
+  const a = (e.target as Element | null)?.closest?.('a[aria-disabled="true"]')
+  if (a) { e.preventDefault(); e.stopPropagation() }
+}
+onMounted(() => {
+  lockMalay()
+  watcher = new MutationObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(lockMalay) })
+  watcher.observe(document.querySelector('.VPNav') || document.body, { childList: true, subtree: true })
+  document.addEventListener('click', blockLocked, true)
+})
+onBeforeUnmount(() => {
+  watcher?.disconnect()
+  document.removeEventListener('click', blockLocked, true)
+})
+
 onMounted(() => {
   const test = new Image()
   test.onerror = () => (photoMissing.value = true)
@@ -32,7 +57,5 @@ onMounted(() => {
       </svg>
     </template>
     <template #layout-bottom><AskBot /></template>
-    <template #nav-bar-content-after><LanguageSwitch /></template>
-    <template #nav-screen-content-after><LanguageSwitch /></template>
   </Layout>
 </template>
