@@ -19,6 +19,11 @@ export default defineConfig({
       label: 'العربية', lang: 'ar', dir: 'rtl', link: '/ar/', title: 'المهاجرين والأنصار',
       themeConfig: { nav: nav('/ar', ['الرئيسية', 'تعرّف على العائلات', 'من نحن', 'أسئلة شائعة']) },
     },
+    // Malay is listed in the language menu but locked until it is translated (see Layout.vue). To open it later, translate docs/ms/ and remove the lock.
+    ms: {
+      label: 'Bahasa Melayu (coming soon)', lang: 'ms', link: '/ms/',
+      themeConfig: { nav: nav('', ['Home', 'Meet the Families', 'About', 'Questions']) },
+    },
   },
   // Gives every family page its own browser-tab title.
   transformPageData(pageData) {
