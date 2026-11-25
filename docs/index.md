@@ -22,7 +22,7 @@ Providing a platform that strengthens the bonds of brotherhood between you and o
 <section class="wrap intro-split">
 <div class="intro-text">
 
-# Introduction
+## Introduction
 
 Our aim is for Muslim families from all over the world to be joined in brotherhood with all oppressed Muslim families, like the **Brotherhood of the Muhajirin and Ansar**.
 
@@ -35,7 +35,9 @@ Our aim is for Muslim families from all over the world to be joined in brotherho
 </div>
 </section>
 
-# The situation in Jabalia
+<PageBox>
+
+## The situation in Jabalia
 
 As we all know, the whole of Gaza is short of food, water and medicine.
 
@@ -43,13 +45,13 @@ The worst-affected area is the north, especially Jabalia. It is besieged from ev
 
 Food aid cannot be delivered there. All that is left is a little canned food, and they have to buy it from anyone willing to sell.
 
-# What should we do?
+## What should we do?
 
 We are obliged to act immediately to save them. Even though we cannot save them from the occupier's bombs, we are still able to save them from hunger.
 
 We need to focus on the worst-affected areas, such as Jabalia, and concentrate on helping every family there through the foster family programme.
 
-# How?
+## How?
 
 Choose any of the listed families and focus our giving on that family, who will be regarded as your **Foster Family**.
 
@@ -57,14 +59,18 @@ We need to get to know them first and ask them to record their situation there. 
 
 If we are less able, we can share with other families or our extended family to help them.
 
+</PageBox>
+
 <FeaturedFamilies :cards="data.cards" :count="2" />
 
-# Why is this approach effective?
+<PageBox>
+
+## Why is this approach effective?
 
 This is an open programme. It is not run by any foundation, individual or middleman. Your help is sent directly by you to them. For more information, please contact:
 
-#
 [Ask us](https://chat.whatsapp.com/FiqXQTpObxHHVSxO60TqOf?s=cl&p=a&mlu=4&ilr=4){.big-button}
 
 We will create a community group to share each other's experiences about giving help to them in a safer way, so that it reaches those who deserve it.
-</HeroBox>
+
+</PageBox>
