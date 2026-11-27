@@ -4,7 +4,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { parseCsv } from './csv.ts'
 import { cleanNumber } from './contact.ts'
-import { downloadPhoto } from './images.ts'
+import { downloadPhoto, downloadThumb } from './images.ts'
 import { rowsToFaq } from './faq.ts'
 
 const root = process.cwd()
@@ -150,6 +150,17 @@ async function build() {
       updated: r.last_updated || '',
     })
   }
+
+  // video thumbnail for each card (the first video of each family), 8 at a time
+  const withVideo = families.filter((f) => f.videos.length)
+  let next = 0
+  await Promise.all(Array.from({ length: 8 }, async () => {
+    while (next < withVideo.length) {
+      const f = withVideo[next++]
+      f.thumb = await downloadThumb(f.videos[0])
+    }
+  }))
+  if (withVideo.length) console.log(`Video thumbnails: ${withVideo.filter((f) => f.thumb).length} of ${withVideo.length} saved.`)
 
   fs.mkdirSync(path.dirname(OUT), { recursive: true })
   fs.writeFileSync(OUT, JSON.stringify({ generatedAt: new Date().toISOString(), settings, areas, families }, null, 1))
