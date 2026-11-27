@@ -10,5 +10,5 @@ export function readSite(): any {
 
 // Small version of a family, for cards and the directory (keeps pages light).
 export function toCard(f: any) {
-  return { id: f.id, featured: f.featured, help: f.help, name: f.name, area: f.area, size: f.size, intro: f.intro, photo: f.photo, updated: f.updated }
+  return { id: f.id, featured: f.featured, help: f.help, name: f.name, area: f.area, size: f.size, intro: f.intro, photo: f.photo, thumb: f.thumb || null, updated: f.updated }
 }
