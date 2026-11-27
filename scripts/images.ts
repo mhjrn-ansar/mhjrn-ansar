@@ -32,3 +32,21 @@ export async function downloadPhoto(id: string, url: string): Promise<string | n
     return null
   }
 }
+
+// The picture YouTube shows for a video. We save a copy into docs/public/images/thumbs so visitors load it from our own site.
+export async function downloadThumb(videoId: string): Promise<string | null> {
+  const dir = path.join(process.cwd(), 'docs/public/images/thumbs')
+  fs.mkdirSync(dir, { recursive: true })
+  const file = path.join(dir, `${videoId}.jpg`)
+  const site = `/images/thumbs/${videoId}.jpg`
+  if (fs.existsSync(file)) return site
+  try {
+    const res = await fetch(`https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`, { signal: AbortSignal.timeout(10000) })
+    const bytes = Buffer.from(await res.arrayBuffer())
+    if (!res.ok || !(res.headers.get('content-type') || '').startsWith('image/') || bytes.length < 1500) throw new Error('no thumbnail')
+    fs.writeFileSync(file, bytes)
+    return site
+  } catch {
+    return null
+  }
+}
