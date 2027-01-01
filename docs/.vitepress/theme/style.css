@@ -310,3 +310,10 @@ html[dir='rtl'] .card .card-photo { -webkit-mask-image: linear-gradient(to right
   mask-image: radial-gradient(ellipse 115% 115% at 100% 100%, #000 62%, rgba(0, 0, 0, 0.8) 76%, rgba(0, 0, 0, 0.35) 90%, transparent 100%); }
 html[dir='rtl'] .card .card-thumb { -webkit-mask-image: radial-gradient(ellipse 115% 115% at 0% 100%, #000 62%, rgba(0, 0, 0, 0.8) 76%, rgba(0, 0, 0, 0.35) 90%, transparent 100%); mask-image: radial-gradient(ellipse 115% 115% at 0% 100%, #000 62%, rgba(0, 0, 0, 0.8) 76%, rgba(0, 0, 0, 0.35) 90%, transparent 100%); }
 .card.has-thumb .card-intro { max-width: 60%; }
+
+/* lists and notes inside normal pages (Register page) */
+.page-box ol, .page-box ul { padding-inline-start: 1.5em; }
+.page-box li { margin: 6px 0; font-size: 1.05rem; line-height: 1.75; }
+.page-box blockquote { margin: 22px 0; padding: 6px 20px; border-inline-start: 5px solid var(--gold); border-radius: 10px; background: rgba(232, 184, 74, 0.16); }
+.page-box blockquote p { margin: 10px 0; }
+.reg-soon { padding: 14px 18px; border-radius: 10px; background: rgba(180, 67, 43, 0.1); font-weight: 600; }
