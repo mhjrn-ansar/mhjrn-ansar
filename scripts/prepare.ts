@@ -87,6 +87,7 @@ async function build() {
   const settings = {
     showContact: yes(settingMap.show_contact_buttons),
     showPhotos: settingMap.show_photos === undefined ? true : yes(settingMap.show_photos),
+    registerUrl: /^https?:\/\//.test((settingMap.register_url || '').trim()) ? settingMap.register_url.trim() : '', // the Tally registration form
   }
 
   try { await buildBot(settingMap) } catch (e) { console.warn('  ! Chat bot data skipped: ' + (e as Error).message) }
