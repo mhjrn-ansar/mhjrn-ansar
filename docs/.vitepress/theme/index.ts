@@ -9,6 +9,7 @@ import FeaturedFamilies from './components/FeaturedFamilies.vue'
 import SayHelloBox from './components/SayHelloBox.vue'
 import GentleSupportBox from './components/GentleSupportBox.vue'
 import StatsStrip from './components/StatsStrip.vue'
+import RegisterButton from './components/RegisterButton.vue'
 import './style.css'
 
 export default {
@@ -24,5 +25,6 @@ export default {
     app.component('SayHelloBox', SayHelloBox)
     app.component('GentleSupportBox', GentleSupportBox)
     app.component('StatsStrip', StatsStrip)
+    app.component('RegisterButton', RegisterButton)
   },
 }
