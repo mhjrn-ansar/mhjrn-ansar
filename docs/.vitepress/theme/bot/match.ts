@@ -45,7 +45,7 @@ const SYN_EN: Record<string, string> = {
   administrator: 'admin', manager: 'admin', organiser: 'admin', organizer: 'admin',
   percentage: 'percent', cut: 'percent', commission: 'percent', ngo: 'charity', foundation: 'charity', nonprofit: 'charity',
   beneficiar: 'recipient', beneficiary: 'recipient', funds: 'money', fund: 'money', sponsor: 'adopt', foster: 'adopt', angkat: 'adopt',
-  sign: 'join', register: 'join', enrol: 'join', enroll: 'join',
+  enrol: 'join', enroll: 'join',
 }
 
 function stemEn(w: string): string {
@@ -181,7 +181,7 @@ export function search(index: Index, query: string, siteLang: Lang = 'en'): Resu
       if (padded.includes(' ' + p + ' ')) rawHit = Math.max(rawHit, p.split(' ').length / Math.max(text.split(' ').length, p.split(' ').length))
     }
     const qCover = d.q.length ? Math.min(1, qHit / d.q.length) : 0
-    let score = (0.5 * (cov / wSum) + 0.7 * Math.max(dice, rawHit * 0.95) + 0.1 * qCover) * (1 - 0.4 * (unknown / wSum))
+    let score = (0.5 * (cov / wSum) + 0.7 * Math.max(dice, rawHit * 0.95) + 0.1 * qCover + 0.08 * rawHit) * (1 - 0.4 * (unknown / wSum))
     if (qt.length === 1 && qOnly === 0) score = Math.min(score, 0.4)   // a single word that is only a keyword is too weak to answer
     return { id: d.id, score }
   })
